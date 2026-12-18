@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FEATURED_PROJECTS, PROJECT_CATEGORIES } from '@/data/content';
 import { SMOOTH_EASE } from '@/lib/motion';
+import { ChevronRightIcon } from './NavIcons';
 
 interface ProjectsSectionProps {
   bgVariant?: 'white' | 'ice';
@@ -121,10 +122,10 @@ export function ProjectsSection({
                   </div>
                   <Link
                     href="/lien-he"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-tealBrand hover:text-navy transition-colors"
+                    className="group inline-flex items-center gap-1 text-xs font-semibold text-tealBrand hover:text-navy transition-colors"
                   >
                     <span>Trao đổi bài toán tương tự</span>
-                    <span>→</span>
+                    <ChevronRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
                 </div>
               </motion.article>
@@ -136,10 +137,10 @@ export function ProjectsSection({
           <div className="mt-10 text-center">
             <Link
               href="/du-an"
-              className="inline-flex items-center gap-2 bg-white hover:bg-ice text-tealBrand border border-tealBrand text-sm font-semibold px-6 py-3 rounded-xl transition-colors"
+              className="group inline-flex items-center gap-1.5 bg-white hover:bg-ice text-tealBrand border border-tealBrand text-sm font-semibold px-6 py-3 rounded-xl transition-all active:scale-[0.97]"
             >
               <span>Xem tất cả dự án tiêu biểu</span>
-              <span>→</span>
+              <ChevronRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
         )}

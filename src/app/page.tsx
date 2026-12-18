@@ -5,6 +5,7 @@ import { CoreServicesGrid } from '@/components/CoreServicesGrid';
 import { ProcessSteps } from '@/components/ProcessSteps';
 import { ProjectsSection } from '@/components/ProjectsSection';
 import { ContactSection } from '@/components/ContactSection';
+import { ChevronRightIcon } from '@/components/NavIcons';
 import { ABOUT_PILLARS, TECH_STACK_PILLS } from '@/data/content';
 
 export default function HomePage() {
@@ -32,10 +33,10 @@ export default function HomePage() {
             </div>
             <Link
               href="/ve-long-son"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-tealBrand hover:text-navy transition-colors shrink-0"
+              className="group inline-flex items-center gap-1 text-sm font-semibold text-tealBrand hover:text-navy transition-colors shrink-0"
             >
               <span>Tìm hiểu về Long Sơn</span>
-              <span>→</span>
+              <ChevronRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
 

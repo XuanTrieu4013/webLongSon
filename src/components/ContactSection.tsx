@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { COMPANY_INFO, CORE_SERVICES } from '@/data/content';
 import { SMOOTH_EASE } from '@/lib/motion';
+import { ChevronRightIcon } from './NavIcons';
 
 export function ContactSection() {
   const [fullName, setFullName] = useState('');
@@ -97,10 +98,10 @@ export function ContactSection() {
                       setPhone('');
                       setMessage('');
                     }}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-tealBrand hover:text-navy pt-2"
+                    className="group inline-flex items-center gap-1.5 text-sm font-semibold text-tealBrand hover:text-navy pt-2"
                   >
                     <span>Gửi thêm yêu cầu khác</span>
-                    <span>→</span>
+                    <ChevronRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </button>
                 </motion.div>
               ) : (
@@ -248,12 +249,12 @@ export function ContactSection() {
                     <button
                       type="submit"
                       disabled={status === 'submitting'}
-                      className="inline-flex items-center justify-center gap-2 bg-amberAccent hover:bg-amberHover text-navy font-bold text-sm px-6 py-3 rounded-xl transition-colors active:scale-[0.99] disabled:opacity-60 shrink-0"
+                      className="group inline-flex items-center justify-center gap-1.5 bg-amberAccent hover:bg-amberHover text-navy font-bold text-sm px-6 py-3 rounded-xl transition-all active:scale-[0.97] disabled:opacity-60 shrink-0"
                     >
                       <span>
                         {status === 'submitting' ? 'Đang gửi...' : 'Gửi yêu cầu tư vấn'}
                       </span>
-                      <span>→</span>
+                      <ChevronRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                     </button>
                   </div>
                 </motion.form>

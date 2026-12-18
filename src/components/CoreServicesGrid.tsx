@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { CORE_SERVICES } from '@/data/content';
 import { fadeUp, staggerGrid } from '@/lib/motion';
+import { ChevronRightIcon } from './NavIcons';
 
 export function CoreServicesGrid() {
   return (
@@ -20,10 +21,10 @@ export function CoreServicesGrid() {
           </div>
           <Link
             href="/giai-phap"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-tealBrand border border-tealBrand hover:bg-ice px-4 py-2.5 rounded-xl transition-colors w-fit shrink-0"
+            className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-tealBrand border border-tealBrand hover:bg-ice px-4 py-2.5 rounded-xl transition-all active:scale-[0.97] w-fit shrink-0"
           >
             <span>Xem tổng quan giải pháp</span>
-            <span>→</span>
+            <ChevronRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
         </div>
 
@@ -68,13 +69,11 @@ export function CoreServicesGrid() {
 
               <div className="pt-3 border-t border-iceHover">
                 <Link
-                  href={`/giai-phap#${svc.id}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-tealBrand group-hover:text-navy transition-colors"
+                  href={`/giai-phap/${svc.id}`}
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-tealBrand group-hover:text-navy transition-colors"
                 >
                   <span>Tìm hiểu thêm</span>
-                  <span className="transition-transform duration-200 group-hover:translate-x-1">
-                    →
-                  </span>
+                  <ChevronRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </div>
             </motion.article>

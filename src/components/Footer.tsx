@@ -61,7 +61,7 @@ export function Footer() {
               {CORE_SERVICES.map((svc) => (
                 <li key={svc.id}>
                   <Link
-                    href={`/giai-phap#${svc.id}`}
+                    href={`/giai-phap/${svc.id}`}
                     className="hover:text-navy transition-colors inline-flex items-baseline gap-2"
                   >
                     <span className="font-mono text-xs text-tealBrand font-semibold">

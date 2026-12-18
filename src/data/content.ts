@@ -5,17 +5,20 @@ export interface CoreService {
   shortLabel: string;
   title: string;
   summary: string;
+  overview: string;
+  image: string;
   bullets: string[];
+  benefits: { title: string; detail: string }[];
   tags: string[];
 }
 
 export interface HeroSlide {
+  id: string;
   counter: string;
   tag: string;
   title: string;
   description: string;
-  caption: string;
-  highlights: string[];
+  image: string;
 }
 
 export interface ProcessStep {
@@ -39,7 +42,7 @@ export const COMPANY_INFO = {
   fullNameVi: 'CÔNG TY TNHH ĐẦU TƯ HẠ TẦNG VÀ THƯƠNG MẠI LONG SƠN',
   fullNameEn: 'LONG SON TRADING AND INFRASTRUCTURE INVESTMENT COMPANY LIMITED',
   foundedYear: '2019',
-  address: '556 Trần Khát Chân, phường Phố Huế, quận Hai Bà Trưng, thành phố Hà Nội',
+  address: '556 Trần Khát Chân, quận Hai Bà Trưng, thành phố Hà Nội',
   phone: '0966.27.68.68',
   phoneHref: 'tel:0966276868',
   email: 'mr.nmc.bk@gmail.com',
@@ -57,31 +60,58 @@ export const NAV_LINKS = [
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    counter: '01 / 03',
-    tag: 'HẠ TẦNG & MẠNG DOANH NGHIỆP',
-    title: 'Máy chủ, Mạng tổng thể & Bảo mật đa lớp',
+    id: 'phan-mem-ai',
+    counter: '01 / 06',
+    tag: 'PHẦN MỀM & TRÍ TUỆ NHÂN TẠO',
+    title: 'Giải pháp Phần mềm & Ứng dụng AI',
     description:
-      'Thiết kế hệ thống LAN/WAN, trung tâm dữ liệu nội bộ và tường lửa bảo vệ dữ liệu vận hành liên tục 24/7.',
-    caption: 'Hạ tầng CNTT đồng bộ · Độ sẵn sàng 99.95%',
-    highlights: ['Rack Server & Storage', 'Core Switch 10Gbps', 'Zero-Trust Security'],
+      'Phát triển phần mềm chuyên dụng, trợ lý tri thức nội bộ (RAG) và tự động hóa xử lý tài liệu bằng AI.',
+    image: '/images/domains/01-ai-software.jpg',
   },
   {
-    counter: '02 / 03',
-    tag: 'AI CAMERA & GIAO THÔNG THÔNG MINH',
-    title: 'Giám sát thông minh & Điều hành ITS',
+    id: 'may-chu-mang',
+    counter: '02 / 06',
+    tag: 'MÁY CHỦ & HẠ TẦNG MẠNG',
+    title: 'Máy tính, Máy chủ & Mạng tổng thể',
     description:
-      'Tích hợp Camera IP/AI nhận diện biển số, phân tích lưu lượng phương tiện và cảnh báo an ninh theo thời gian thực.',
-    caption: 'AI Vision & ITS · Giám sát tập trung 24/7',
-    highlights: ['Camera IP / AI Edge', 'Nhận diện ANPR', 'Trung tâm điều hành ITS'],
+      'Cung cấp phần cứng chính hãng, thiết kế trung tâm dữ liệu nội bộ và hệ thống mạng LAN/WAN ổn định cao.',
+    image: '/images/domains/02-server-network.jpg',
   },
   {
-    counter: '03 / 03',
-    tag: 'PHẦN MỀM & CHUYỂN ĐỔI SỐ',
-    title: 'Giải pháp phần mềm & Ứng dụng AI thực chiến',
+    id: 'chuyen-doi-so',
+    counter: '03 / 06',
+    tag: 'CHUYỂN ĐỔI SỐ',
+    title: 'Chuyển đổi số Doanh nghiệp & Tổ chức',
     description:
-      'Số hóa quy trình quản trị, chuẩn hóa kho dữ liệu và xây dựng trợ lý AI nội bộ phục vụ trực tiếp vận hành doanh nghiệp.',
-    caption: 'Phần mềm & AI · Chuyển đổi số toàn diện',
-    highlights: ['Phần mềm may đo', 'OCR & Trợ lý RAG', 'Tích hợp ERP / BPM'],
+      'Chuẩn hóa dữ liệu lõi, số hóa quy trình phê duyệt và xây dựng hệ thống báo cáo điều hành tập trung.',
+    image: '/images/domains/03-digital-transformation.jpg',
+  },
+  {
+    id: 'ai-camera',
+    counter: '04 / 06',
+    tag: 'CAMERA IP & AI CAMERA',
+    title: 'Hệ thống Giám sát Thông minh 24/7',
+    description:
+      'Triển khai camera IP/AI độ phân giải cao, nhận diện khuôn mặt, biển số (ANPR) và cảnh báo an ninh tức thời.',
+    image: '/images/domains/04-ai-camera.jpg',
+  },
+  {
+    id: 'giao-thong-its',
+    counter: '05 / 06',
+    tag: 'GIAO THÔNG THÔNG MINH (ITS)',
+    title: 'Giải pháp Giao thông Thông minh ITS',
+    description:
+      'Giám sát lưu lượng, phân loại phương tiện, phát hiện vi phạm và hỗ trợ trung tâm điều hành giao thông đô thị.',
+    image: '/images/domains/05-smart-traffic-its.jpg',
+  },
+  {
+    id: 'an-toan-bao-mat',
+    counter: '06 / 06',
+    tag: 'AN TOÀN BẢO MẬT HỆ THỐNG',
+    title: 'Bảo mật Đa lớp & An ninh Hệ thống',
+    description:
+      'Tường lửa thế hệ mới (NGFW), kiến trúc Zero-Trust và sao lưu phục hồi dữ liệu chống tấn công mạng.',
+    image: '/images/domains/06-cybersecurity.jpg',
   },
 ];
 
@@ -115,10 +145,28 @@ export const CORE_SERVICES: CoreService[] = [
     title: 'Cung cấp giải pháp Phần mềm & Trí tuệ nhân tạo (AI)',
     summary:
       'Phát triển phần mềm chuyên dụng, trợ lý tri thức nội bộ và ứng dụng AI tự động hóa quy trình nghiệp vụ.',
+    overview:
+      'Long Sơn xây dựng các hệ thống phần mềm may đo và ứng dụng Trí tuệ Nhân tạo gắn trực tiếp vào quy trình làm việc hàng ngày của doanh nghiệp — giúp tự động hóa nhập liệu, tra cứu tri thức nội bộ chính xác và hỗ trợ ra quyết định nhanh.',
+    image: '/images/domains/01-ai-software.jpg',
     bullets: [
       'Phần mềm quản trị may đo theo đặc thù vận hành doanh nghiệp',
       'Trích xuất & số hóa tài liệu tiếng Việt tự động (OCR / IDP)',
       'Trợ lý AI nội bộ (Enterprise RAG) hỗ trợ tra cứu văn bản, hợp đồng',
+      'Tích hợp API kết nối mượt với phần mềm kế toán, ERP hiện có',
+    ],
+    benefits: [
+      {
+        title: 'Giảm 60%+ thời gian xử lý thủ công',
+        detail: 'Tự động bóc tách chứng từ, hợp đồng và tổng hợp báo cáo thay cho thao tác nhập liệu lặp lại.',
+      },
+      {
+        title: 'Trích dẫn nguồn minh bạch',
+        detail: 'Mọi câu trả lời của trợ lý AI nội bộ đều gắn kèm tài liệu gốc để kiểm chứng rõ ràng.',
+      },
+      {
+        title: 'Triển khai an toàn nội bộ',
+        detail: 'Hỗ trợ vận hành hoàn toàn trên máy chủ doanh nghiệp, không đẩy dữ liệu nhạy cảm ra bên ngoài.',
+      },
     ],
     tags: ['Python', 'LLM / RAG', 'OCR Tiếng Việt', 'Next.js'],
   },
@@ -130,10 +178,28 @@ export const CORE_SERVICES: CoreService[] = [
     title: 'Máy tính, Máy chủ, Thiết bị mạng & Mạng tổng thể',
     summary:
       'Cung cấp thiết bị phần cứng chính hãng và thiết kế, triển khai hạ tầng mạng doanh nghiệp ổn định cao.',
+    overview:
+      'Chúng tôi tư vấn cấu hình, cung cấp thiết bị phần cứng chính hãng và thi công hạ tầng mạng LAN/WAN đồng bộ — đảm bảo băng thông cao, dự phòng sự cố chủ động và sẵn sàng mở rộng cho doanh nghiệp đa chi nhánh.',
+    image: '/images/domains/02-server-network.jpg',
     bullets: [
       'Cung cấp máy tính, máy trạm, máy chủ Rack/Tower và thiết bị lưu trữ',
       'Thiết kế hệ thống mạng LAN/WAN, Core Switch và Wi-Fi chuyên dụng',
       'Kiến trúc dự phòng nóng (HA) đảm bảo kết nối liên tục đa chi nhánh',
+      'Chuẩn hóa tủ rack, sơ đồ đấu nối và hệ thống giám sát mạng 24/7',
+    ],
+    benefits: [
+      {
+        title: 'Độ sẵn sàng cao 99.95%',
+        detail: 'Thiết kế dự phòng đa lớp giảm thiểu tối đa thời gian gián đoạn hệ thống vận hành.',
+      },
+      {
+        title: 'Thiết bị chính hãng đồng bộ',
+        detail: 'Tư vấn đúng cấu hình theo tải thực tế, tránh đầu tư dư thừa và đảm bảo bảo hành chính hãng.',
+      },
+      {
+        title: 'Dễ dàng mở rộng quy mô',
+        detail: 'Sẵn sàng nâng cấp băng thông, bổ sung chi nhánh hoặc kết nối phòng máy chủ mới.',
+      },
     ],
     tags: ['Rack Server', 'Core Switch', 'LAN / WAN', 'Wi-Fi Enterprise'],
   },
@@ -145,10 +211,28 @@ export const CORE_SERVICES: CoreService[] = [
     title: 'Chuyển đổi số Doanh nghiệp và Tổ chức',
     summary:
       'Chuẩn hóa nền tảng dữ liệu lõi, số hóa quy trình phê duyệt và xây dựng hệ thống báo cáo điều hành tập trung.',
+    overview:
+      'Long Sơn đồng hành cùng Ban Lãnh đạo tái cấu trúc quy trình vận hành theo hướng tinh gọn — hợp nhất dữ liệu rời rạc từ nhiều phòng ban thành một nguồn dữ liệu duy nhất phục vụ điều hành thời gian thực.',
+    image: '/images/domains/03-digital-transformation.jpg',
     bullets: [
       'Khảo sát hiện trạng và xây dựng lộ trình chuyển đổi số thực chiến',
       'Số hóa quy trình hành chính, phê duyệt, kho vận và quản trị dự án',
       'Tích hợp dữ liệu đa nguồn lên bảng điều khiển (BI Dashboard) thời gian thực',
+      'Đào tạo đội ngũ nội bộ làm chủ vận hành sau chuyển giao',
+    ],
+    benefits: [
+      {
+        title: 'Triển khai theo từng giai đoạn',
+        detail: 'Không gây xáo trộn hoạt động hiện tại, ưu tiên hạng mục mang lại hiệu quả nhanh trước.',
+      },
+      {
+        title: 'Minh bạch số liệu điều hành',
+        detail: 'Lãnh đạo theo dõi tiến độ công việc, chi phí và KPI trực quan thay vì chờ tổng hợp thủ công.',
+      },
+      {
+        title: 'Tối ưu chi phí vận hành',
+        detail: 'Cắt giảm giấy tờ, rút ngắn chu kỳ phê duyệt và giảm sai sót giữa các bộ phận.',
+      },
     ],
     tags: ['ERP / BPM', 'Data Platform', 'BI Dashboard', 'API Integration'],
   },
@@ -160,10 +244,28 @@ export const CORE_SERVICES: CoreService[] = [
     title: 'Hệ thống Camera IP & AI Camera',
     summary:
       'Triển khai hệ thống giám sát độ phân giải cao tích hợp phân tích hình ảnh AI và cảnh báo an ninh tức thời.',
+    overview:
+      'Giải pháp Camera IP và AI Camera của Long Sơn nâng cấp giám sát thụ động thành hệ thống an ninh chủ động — tự động nhận diện đối tượng, biển số xe và gửi cảnh báo tức thời tới trung tâm điều hành.',
+    image: '/images/domains/04-ai-camera.jpg',
     bullets: [
       'Nhận diện khuôn mặt, nhận diện biển số (ANPR) và kiểm soát ra vào',
       'Phát hiện xâm nhập vùng cấm, cảnh báo bất thường theo thời gian thực',
       'Quản lý tập trung đa điểm cho tòa nhà, nhà máy và khu công nghiệp',
+      'Lưu trữ thông minh, truy xuất nhanh sự kiện theo thời gian và đối tượng',
+    ],
+    benefits: [
+      {
+        title: 'Cảnh báo chủ động 24/7',
+        detail: 'Phát hiện sự cố ngay khi phát sinh thay vì chỉ xem lại hình ảnh sau khi đã xảy ra.',
+      },
+      {
+        title: 'Độ chính xác nhận diện cao',
+        detail: 'Xử lý AI trực tiếp tại biên (Edge NPU) hoặc máy chủ trung tâm, hoạt động ổn định cả ban đêm.',
+      },
+      {
+        title: 'Quản trị tập trung dễ dùng',
+        detail: 'Theo dõi hàng trăm điểm camera trên một giao diện duy nhất với phân quyền người xem rõ ràng.',
+      },
     ],
     tags: ['IP Camera', 'AI Edge', 'ANPR', 'VMS 24/7'],
   },
@@ -175,10 +277,28 @@ export const CORE_SERVICES: CoreService[] = [
     title: 'Giải pháp Giao thông Thông minh (ITS)',
     summary:
       'Ứng dụng AI thị giác và cảm biến vào giám sát lưu lượng, phát hiện vi phạm và hỗ trợ điều hành giao thông.',
+    overview:
+      'Long Sơn thiết kế và tích hợp hệ thống Giao thông Thông minh (ITS) kết hợp camera chuyên dụng, cảm biến tuyến đường và phần mềm phân tích AI — giúp cơ quan quản lý nắm bắt tình trạng giao thông theo thời gian thực.',
+    image: '/images/domains/05-smart-traffic-its.jpg',
     bullets: [
       'Đo đếm mật độ, phân loại phương tiện và giám sát lưu lượng theo tuyến',
       'Hệ thống camera phát hiện vi phạm, cảnh báo ùn tắc và sự cố giao thông',
       'Trung tâm điều hành ITS tích hợp bản đồ số và báo cáo thống kê tự động',
+      'Thi công đồng bộ hạ tầng truyền dẫn quang, nguồn và tủ thiết bị hiện trường',
+    ],
+    benefits: [
+      {
+        title: 'Giám sát tuyến đường thời gian thực',
+        detail: 'Cập nhật liên tục lưu lượng và tốc độ di chuyển để điều tiết kịp thời tại các nút giao trọng điểm.',
+      },
+      {
+        title: 'Dữ liệu chuẩn xác phục vụ điều hành',
+        detail: 'Tự động tổng hợp biểu đồ lưu lượng theo khung giờ, ngày lễ và phân loại phương tiện.',
+      },
+      {
+        title: 'Thiết bị bền bỉ ngoài trời',
+        detail: 'Đáp ứng tiêu chuẩn chống bụi nước công nghiệp, vận hành ổn định trong điều kiện thời tiết khắc nghiệt.',
+      },
     ],
     tags: ['ITS Center', 'Traffic AI', 'IoT Sensor', 'Map Telemetry'],
   },
@@ -190,10 +310,28 @@ export const CORE_SERVICES: CoreService[] = [
     title: 'An toàn Bảo mật Hệ thống',
     summary:
       'Bảo vệ hạ tầng CNTT, mạng nội bộ và dữ liệu nhạy cảm trước tấn công mạng và nguy cơ gián đoạn.',
+    overview:
+      'Chúng tôi xây dựng kiến trúc phòng thủ đa lớp từ thiết bị đầu cuối, tường lửa mạng đến kho lưu trữ dự phòng — giúp doanh nghiệp chủ động ngăn chặn tấn công mã độc và duy trì tính liên tục của dữ liệu.',
+    image: '/images/domains/06-cybersecurity.jpg',
     bullets: [
       'Triển khai tường lửa đa lớp (NGFW), phân đoạn mạng và mô hình Zero-Trust',
       'Giải pháp phòng chống mã độc Ransomware và sao lưu phục hồi dữ liệu (DR)',
       'Đánh giá lỗ hổng bảo mật, phân quyền truy cập và kiểm toán định kỳ',
+      'Giám sát lưu lượng bất thường và ứng phó nhanh sự cố an ninh mạng',
+    ],
+    benefits: [
+      {
+        title: 'Phòng thủ đa lớp chủ động',
+        detail: 'Cô lập sớm nguy cơ xâm nhập, không để lây lan sang máy chủ lõi và dữ liệu kinh doanh.',
+      },
+      {
+        title: 'Phục hồi nhanh khi có sự cố',
+        detail: 'Cơ chế sao lưu bất biến (Immutable Backup) giúp khôi phục hệ thống nhanh chóng trước Ransomware.',
+      },
+      {
+        title: 'Tuân thủ chuẩn an toàn thông tin',
+        detail: 'Đầy đủ nhật ký kiểm toán (Audit Log) và phân quyền chi tiết đáp ứng yêu cầu quản trị doanh nghiệp.',
+      },
     ],
     tags: ['NGFW Firewall', 'Zero-Trust', 'Backup & DR', 'Audit Log'],
   },

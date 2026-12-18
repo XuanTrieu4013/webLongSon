@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageTransition } from '@/components/PageTransition';
+import { ChevronRightIcon } from '@/components/NavIcons';
 import { ABOUT_PILLARS, ABOUT_PRINCIPLES, COMPANY_INFO } from '@/data/content';
 
 export const metadata: Metadata = {
@@ -114,10 +115,10 @@ export default function AboutPage() {
             </div>
             <Link
               href="/lien-he"
-              className="inline-flex items-center justify-center gap-2 bg-navyBtn hover:bg-navy text-white text-sm font-semibold px-6 py-3.5 rounded-xl transition-colors shrink-0"
+              className="group inline-flex items-center justify-center gap-1.5 bg-navyBtn hover:bg-navy text-white text-sm font-semibold px-6 py-3.5 rounded-xl transition-all active:scale-[0.97] shrink-0"
             >
               <span>Liên hệ ngay</span>
-              <span>→</span>
+              <ChevronRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
