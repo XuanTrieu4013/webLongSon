@@ -1,374 +1,353 @@
-export interface SolutionItem {
+export interface CoreService {
   id: string;
-  index: string;
+  num: string;
   code: string;
+  shortLabel: string;
   title: string;
   summary: string;
-  details: string;
-  capabilities: string[];
-  deliverables: string[];
-  metricValue: string;
-  metricLabel: string;
+  bullets: string[];
+  tags: string[];
 }
 
-export interface EditorialPillar {
-  id: string;
+export interface HeroSlide {
   counter: string;
   tag: string;
   title: string;
   description: string;
-  accentBg: string;
-  meta: string;
-  artType: 'concentric' | 'strata' | 'compass' | 'lattice';
+  caption: string;
+  highlights: string[];
 }
 
-export interface IndustryCase {
-  id: string;
-  category: string;
-  label: string;
-  sectorCode: string;
-  clientType: string;
-  year: string;
-  headline: string;
-  challenge: string;
-  architecture: string;
-  metrics: {
-    value: number;
-    prefix?: string;
-    suffix: string;
-    label: string;
-  }[];
-  pipelineNodes: string[];
-}
-
-export interface RoadmapPhase {
-  step: string;
-  duration: string;
+export interface ProcessStep {
+  num: string;
   title: string;
   description: string;
-  deliverable: string;
+  isFinal?: boolean;
 }
+
+export interface FeaturedProject {
+  id: string;
+  category: 'AI & Phần mềm' | 'Máy chủ & Mạng' | 'AI Camera & ITS' | 'Bảo mật';
+  title: string;
+  summary: string;
+  outcome: string;
+  tags: string[];
+}
+
+export const COMPANY_INFO = {
+  shortName: 'LONGSON INVEST',
+  fullNameVi: 'CÔNG TY TNHH ĐẦU TƯ HẠ TẦNG VÀ THƯƠNG MẠI LONG SƠN',
+  fullNameEn: 'LONG SON TRADING AND INFRASTRUCTURE INVESTMENT COMPANY LIMITED',
+  foundedYear: '2019',
+  address: '556 Trần Khát Chân, phường Phố Huế, quận Hai Bà Trưng, thành phố Hà Nội',
+  phone: '0966.27.68.68',
+  phoneHref: 'tel:0966276868',
+  email: 'mr.nmc.bk@gmail.com',
+  emailHref: 'mailto:mr.nmc.bk@gmail.com',
+  workingHours: 'Thứ 2 – Thứ 6: 08:00 – 17:30 · Thứ 7: 08:00 – 12:00',
+};
 
 export const NAV_LINKS = [
   { label: 'Trang chủ', href: '/' },
-  { label: 'Giải pháp', href: '/giai-phap' },
-  { label: 'Dự án tiêu biểu', href: '/du-an' },
-  { label: 'Về Long Sơn', href: '/ve-long-son' },
+  { label: 'Giới thiệu', href: '/ve-long-son' },
+  { label: 'Lĩnh vực & Giải pháp', href: '/giai-phap' },
+  { label: 'Dự án', href: '/du-an' },
   { label: 'Liên hệ', href: '/lien-he' },
 ];
 
-export const TRUST_STANDARDS = [
-  'KIẾN TRÚC ON-PREMISE & PRIVATE CLOUD',
-  'TIÊU CHUẨN BẢO MẬT ISO/IEC 27001',
-  'ZERO DATA RETENTION',
-  'TÍCH HỢP ERP · SAP · CORE SYSTEM',
-  'MÔ HÌNH NGÔN NGỮ TIẾNG VIỆT CHUYÊN BIỆT',
-  'TRUY VẾT DỮ LIỆU THỜI GIAN THỰC',
-  'SLA VẬN HÀNH 99.95%',
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    counter: '01 / 03',
+    tag: 'HẠ TẦNG & MẠNG DOANH NGHIỆP',
+    title: 'Máy chủ, Mạng tổng thể & Bảo mật đa lớp',
+    description:
+      'Thiết kế hệ thống LAN/WAN, trung tâm dữ liệu nội bộ và tường lửa bảo vệ dữ liệu vận hành liên tục 24/7.',
+    caption: 'Hạ tầng CNTT đồng bộ · Độ sẵn sàng 99.95%',
+    highlights: ['Rack Server & Storage', 'Core Switch 10Gbps', 'Zero-Trust Security'],
+  },
+  {
+    counter: '02 / 03',
+    tag: 'AI CAMERA & GIAO THÔNG THÔNG MINH',
+    title: 'Giám sát thông minh & Điều hành ITS',
+    description:
+      'Tích hợp Camera IP/AI nhận diện biển số, phân tích lưu lượng phương tiện và cảnh báo an ninh theo thời gian thực.',
+    caption: 'AI Vision & ITS · Giám sát tập trung 24/7',
+    highlights: ['Camera IP / AI Edge', 'Nhận diện ANPR', 'Trung tâm điều hành ITS'],
+  },
+  {
+    counter: '03 / 03',
+    tag: 'PHẦN MỀM & CHUYỂN ĐỔI SỐ',
+    title: 'Giải pháp phần mềm & Ứng dụng AI thực chiến',
+    description:
+      'Số hóa quy trình quản trị, chuẩn hóa kho dữ liệu và xây dựng trợ lý AI nội bộ phục vụ trực tiếp vận hành doanh nghiệp.',
+    caption: 'Phần mềm & AI · Chuyển đổi số toàn diện',
+    highlights: ['Phần mềm may đo', 'OCR & Trợ lý RAG', 'Tích hợp ERP / BPM'],
+  },
 ];
 
-export const SOLUTIONS: SolutionItem[] = [
+export const ABOUT_PILLARS = [
   {
-    id: 'ai-ung-dung',
-    index: '/0.1',
-    code: 'ENTERPRISE AI',
-    title: 'Trí tuệ Nhân tạo Ứng dụng',
+    code: '01 · TẦM NHÌN',
+    title: 'Đối tác công nghệ & hạ tầng tin cậy',
+    description:
+      'Trở thành đơn vị đồng hành tin cậy về hạ tầng số, trí tuệ nhân tạo, AI Camera và giao thông thông minh cho doanh nghiệp và tổ chức tại Việt Nam.',
+  },
+  {
+    code: '02 · SỨ MỆNH',
+    title: 'Công nghệ đi vào vận hành thực tế',
+    description:
+      'Biến những công nghệ tiên tiến thành hệ thống vận hành đơn giản, ổn định, bảo mật và tối ưu chi phí đầu tư trong dài hạn.',
+  },
+  {
+    code: '03 · GIÁ TRỊ CỐT LÕI',
+    title: 'Chính xác · Minh bạch · Bền vững',
+    description:
+      'Lấy chuẩn mực kỹ thuật, tiến độ minh bạch và sự đồng hành bảo trì xuyên suốt vòng đời hệ thống làm thước đo cam kết.',
+  },
+];
+
+export const CORE_SERVICES: CoreService[] = [
+  {
+    id: 'phan-mem-ai',
+    num: '01',
+    code: 'SOFTWARE & AI',
+    shortLabel: 'Phần mềm & AI',
+    title: 'Cung cấp giải pháp Phần mềm & Trí tuệ nhân tạo (AI)',
     summary:
-      'AI Agent tự chủ, trợ lý tri thức nội bộ (RAG) và hệ thống nhận diện, trích xuất tài liệu OCR/IDP tiếng Việt.',
-    details:
-      'Long Sơn triển khai các mô hình AI gắn trực tiếp vào quy trình nghiệp vụ thực tế. Mọi suy luận đều có trích dẫn nguồn dữ liệu nội bộ, ngưỡng tin cậy rõ ràng và kiểm soát phân quyền nghiêm ngặt.',
-    capabilities: [
-      'Trợ lý tri thức doanh nghiệp (Enterprise RAG) tra cứu quy định, hợp đồng tức thời',
-      'AI Agent tự động kiểm tra chéo chứng từ, đối soát công nợ & lập báo cáo',
-      'Nhận diện & bóc tách tài liệu tiếng Việt đa định dạng (IDP/OCR) chính xác cao',
+      'Phát triển phần mềm chuyên dụng, trợ lý tri thức nội bộ và ứng dụng AI tự động hóa quy trình nghiệp vụ.',
+    bullets: [
+      'Phần mềm quản trị may đo theo đặc thù vận hành doanh nghiệp',
+      'Trích xuất & số hóa tài liệu tiếng Việt tự động (OCR / IDP)',
+      'Trợ lý AI nội bộ (Enterprise RAG) hỗ trợ tra cứu văn bản, hợp đồng',
     ],
-    deliverables: [
-      'Mô hình LLM / OCR tinh chỉnh riêng',
-      'Cổng quản trị phân quyền & kiểm toán AI',
-      'API tích hợp vào hệ thống nội bộ',
-    ],
-    metricValue: '99.4%',
-    metricLabel: 'Độ chính xác trích xuất chứng từ tiếng Việt',
+    tags: ['Python', 'LLM / RAG', 'OCR Tiếng Việt', 'Next.js'],
   },
   {
-    id: 'so-hoa',
-    index: '/0.2',
-    code: 'DIGITAL CORE',
-    title: 'Số hóa Quy trình & Phần mềm Quản trị',
+    id: 'may-chu-mang',
+    num: '02',
+    code: 'IT INFRASTRUCTURE',
+    shortLabel: 'Máy chủ & Mạng',
+    title: 'Máy tính, Máy chủ, Thiết bị mạng & Mạng tổng thể',
     summary:
-      'Thiết kế và phát triển hệ thống ERP, CRM, cổng điều hành nội bộ và tự động hóa quy trình phê duyệt.',
-    details:
-      'Chuyển hóa hoàn toàn hồ sơ giấy tờ và các tác vụ rời rạc thành một nền tảng vận hành đồng nhất (Single Source of Truth), giúp ban lãnh đạo theo dõi tiến độ và hiệu suất theo thời gian thực.',
-    capabilities: [
-      'Số hóa quy trình phê duyệt, mua sắm, kho vận & quản trị hợp đồng (BPM)',
-      'Phát triển hệ thống ERP / CRM / HRM may đo theo đặc thù doanh nghiệp Việt',
-      'Cổng điều hành tập trung cho lãnh đạo với dữ liệu đồng bộ đa chi nhánh',
+      'Cung cấp thiết bị phần cứng chính hãng và thiết kế, triển khai hạ tầng mạng doanh nghiệp ổn định cao.',
+    bullets: [
+      'Cung cấp máy tính, máy trạm, máy chủ Rack/Tower và thiết bị lưu trữ',
+      'Thiết kế hệ thống mạng LAN/WAN, Core Switch và Wi-Fi chuyên dụng',
+      'Kiến trúc dự phòng nóng (HA) đảm bảo kết nối liên tục đa chi nhánh',
     ],
-    deliverables: [
-      'Bản đồ tái cấu trúc quy trình số',
-      'Hệ thống phần mềm Web/Mobile hoàn chỉnh',
-      'Đào tạo & chuyển giao vận hành nội bộ',
-    ],
-    metricValue: '-64%',
-    metricLabel: 'Thời gian luân chuyển & phê duyệt hồ sơ',
+    tags: ['Rack Server', 'Core Switch', 'LAN / WAN', 'Wi-Fi Enterprise'],
   },
   {
-    id: 'du-lieu',
-    index: '/0.3',
-    code: 'DATA PLATFORM',
-    title: 'Nền tảng Dữ liệu & Phân tích Dự báo',
+    id: 'chuyen-doi-so',
+    num: '03',
+    code: 'DIGITAL TRANSFORMATION',
+    shortLabel: 'Chuyển đổi số',
+    title: 'Chuyển đổi số Doanh nghiệp và Tổ chức',
     summary:
-      'Kiến trúc Data Platform/Lakehouse, BI Dashboard điều hành và mô hình Machine Learning dự báo vận hành.',
-    details:
-      'Hợp nhất dữ liệu từ nhiều phần mềm cũ và mới vào một đường ống dữ liệu chuẩn hóa, giúp doanh nghiệp không chỉ nhìn lại quá khứ mà còn dự báo chính xác nhu cầu, dòng tiền và rủi ro.',
-    capabilities: [
-      'Thiết kế kho dữ liệu tập trung (Data Warehouse / Lakehouse) mở rộng linh hoạt',
-      'Hệ thống BI Dashboard thời gian thực cho CEO, CFO và khối vận hành',
-      'Mô hình dự báo tồn kho, sản lượng, doanh thu và cảnh báo bất thường sớm',
+      'Chuẩn hóa nền tảng dữ liệu lõi, số hóa quy trình phê duyệt và xây dựng hệ thống báo cáo điều hành tập trung.',
+    bullets: [
+      'Khảo sát hiện trạng và xây dựng lộ trình chuyển đổi số thực chiến',
+      'Số hóa quy trình hành chính, phê duyệt, kho vận và quản trị dự án',
+      'Tích hợp dữ liệu đa nguồn lên bảng điều khiển (BI Dashboard) thời gian thực',
     ],
-    deliverables: [
-      'Kiến trúc Data Pipeline tự động hóa',
-      'Bộ báo cáo điều hành & chỉ số KPI lõi',
-      'Mô hình dự báo kiểm chứng trên dữ liệu thật',
-    ],
-    metricValue: '3.2x',
-    metricLabel: 'Tốc độ tổng hợp báo cáo điều hành đa chi nhánh',
+    tags: ['ERP / BPM', 'Data Platform', 'BI Dashboard', 'API Integration'],
   },
   {
-    id: 'ha-tang',
-    index: '/0.4',
-    code: 'SOVEREIGN INFRA',
-    title: 'Tư vấn Chuyển đổi số & Hạ tầng Bảo mật',
+    id: 'ai-camera',
+    num: '04',
+    code: 'IP & AI CAMERA',
+    shortLabel: 'Camera IP & AI',
+    title: 'Hệ thống Camera IP & AI Camera',
     summary:
-      'Lộ trình chuyển đổi số tổng thể, triển khai On-Premise / Private Cloud và tích hợp hệ thống sẵn có.',
-    details:
-      'Đảm bảo doanh nghiệp làm chủ hoàn toàn dữ liệu nhạy cảm. Long Sơn xây dựng hạ tầng bảo mật nhiều lớp, tích hợp liền mạch với SAP, Oracle, MISA và các phần mềm hiện hữu mà không gây gián đoạn.',
-    capabilities: [
-      'Đánh giá mức độ trưởng thành số & xây dựng lộ trình đầu tư theo giai đoạn',
-      'Triển khai hạ tầng AI/Data độc lập trên On-Premise hoặc Private Cloud',
-      'Tích hợp API hai chiều, mã hóa AES-256 và nhật ký kiểm toán toàn phần',
+      'Triển khai hệ thống giám sát độ phân giải cao tích hợp phân tích hình ảnh AI và cảnh báo an ninh tức thời.',
+    bullets: [
+      'Nhận diện khuôn mặt, nhận diện biển số (ANPR) và kiểm soát ra vào',
+      'Phát hiện xâm nhập vùng cấm, cảnh báo bất thường theo thời gian thực',
+      'Quản lý tập trung đa điểm cho tòa nhà, nhà máy và khu công nghiệp',
     ],
-    deliverables: [
-      'Báo cáo chẩn đoán & Lộ trình DX 12–24 tháng',
-      'Hạ tầng Private Cloud / On-Premise chuẩn ISO',
-      'Cam kết SLA 99.95% & đội ngũ hỗ trợ kỹ thuật',
+    tags: ['IP Camera', 'AI Edge', 'ANPR', 'VMS 24/7'],
+  },
+  {
+    id: 'giao-thong-its',
+    num: '05',
+    code: 'SMART TRAFFIC (ITS)',
+    shortLabel: 'Giao thông ITS',
+    title: 'Giải pháp Giao thông Thông minh (ITS)',
+    summary:
+      'Ứng dụng AI thị giác và cảm biến vào giám sát lưu lượng, phát hiện vi phạm và hỗ trợ điều hành giao thông.',
+    bullets: [
+      'Đo đếm mật độ, phân loại phương tiện và giám sát lưu lượng theo tuyến',
+      'Hệ thống camera phát hiện vi phạm, cảnh báo ùn tắc và sự cố giao thông',
+      'Trung tâm điều hành ITS tích hợp bản đồ số và báo cáo thống kê tự động',
     ],
-    metricValue: '100%',
-    metricLabel: 'Chủ quyền dữ liệu thuộc về doanh nghiệp',
+    tags: ['ITS Center', 'Traffic AI', 'IoT Sensor', 'Map Telemetry'],
+  },
+  {
+    id: 'an-toan-bao-mat',
+    num: '06',
+    code: 'CYBERSECURITY',
+    shortLabel: 'An toàn Bảo mật',
+    title: 'An toàn Bảo mật Hệ thống',
+    summary:
+      'Bảo vệ hạ tầng CNTT, mạng nội bộ và dữ liệu nhạy cảm trước tấn công mạng và nguy cơ gián đoạn.',
+    bullets: [
+      'Triển khai tường lửa đa lớp (NGFW), phân đoạn mạng và mô hình Zero-Trust',
+      'Giải pháp phòng chống mã độc Ransomware và sao lưu phục hồi dữ liệu (DR)',
+      'Đánh giá lỗ hổng bảo mật, phân quyền truy cập và kiểm toán định kỳ',
+    ],
+    tags: ['NGFW Firewall', 'Zero-Trust', 'Backup & DR', 'Audit Log'],
   },
 ];
 
-export const EDITORIAL_PILLARS: EditorialPillar[] = [
+export const PROCESS_STEPS: ProcessStep[] = [
   {
-    id: 'sovereignty',
-    counter: '01 / 04',
-    tag: 'NGUYÊN TẮC CỐT LÕI',
-    title: 'AI phải kiểm chứng được, không phải hộp đen.',
-    description:
-      'Mọi câu trả lời, đề xuất hay thao tác tự động từ hệ thống Long Sơn đều gắn kèm nguồn gốc dữ liệu, lý do suy luận và ngưỡng tin cậy rõ ràng để con người luôn nắm quyền kiểm soát cuối cùng.',
-    accentBg: 'bg-terracotta',
-    meta: 'DETERMINISTIC GOVERNANCE · AUDITABLE AI',
-    artType: 'concentric',
+    num: '01',
+    title: 'Khảo sát hiện trạng',
+    description: 'Đánh giá hạ tầng CNTT, dữ liệu hiện có và mục tiêu đầu tư thực tế.',
   },
   {
-    id: 'foundation',
-    counter: '02 / 04',
-    tag: 'KIẾN TRÚC SỐ HÓA',
-    title: 'Dữ liệu sạch trước khi nói đến trí tuệ nhân tạo.',
-    description:
-      'Một mô hình AI mạnh đến đâu cũng thất bại trên nền dữ liệu rời rạc. Chúng tôi luôn bắt đầu từ chuẩn hóa cấu trúc dữ liệu, số hóa chứng từ và làm sạch luồng thông tin ngay tại nguồn phát sinh.',
-    accentBg: 'bg-slateBlock',
-    meta: 'DATA READINESS · STRUCTURED PIPELINES',
-    artType: 'strata',
+    num: '02',
+    title: 'Thiết kế giải pháp',
+    description: 'Xây dựng kiến trúc hệ thống, cấu hình thiết bị và lộ trình triển khai.',
   },
   {
-    id: 'integration',
-    counter: '03 / 04',
-    tag: 'TÍCH HỢP THỰC CHIẾN',
-    title: 'Hòa vào hệ thống hiện hữu, không đập bỏ làm lại.',
-    description:
-      'Doanh nghiệp không thể dừng vận hành để chờ chuyển đổi số. Kiến trúc mô-đun của Long Sơn kết nối từng phần vào ERP, kế toán và kho vận đang chạy, tạo ra hiệu quả đo đếm được ngay từ quý đầu.',
-    accentBg: 'bg-sageBlock',
-    meta: 'MODULAR DEPLOYMENT · ZERO DOWNTIME',
-    artType: 'compass',
+    num: '03',
+    title: 'Cung cấp & Thi công',
+    description: 'Cung cấp thiết bị chính hãng, lắp đặt máy chủ, mạng và camera chuẩn kỹ thuật.',
   },
   {
-    id: 'velocity',
-    counter: '04 / 04',
-    tag: 'ĐỒNG HÀNH DÀI HẠN',
-    title: 'Chuyển giao tri thức để đội ngũ của bạn làm chủ.',
-    description:
-      'Thành công của một dự án công nghệ không nằm ở ngày nghiệm thu, mà ở việc đội ngũ nội bộ tự tin vận hành và mở rộng. Long Sơn đào tạo, bàn giao kiến trúc và đồng hành tối ưu lâu dài.',
-    accentBg: 'bg-obsidianSoft',
-    meta: 'KNOWLEDGE TRANSFER · LONG-TERM SCALE',
-    artType: 'lattice',
+    num: '04',
+    title: 'Tích hợp Phần mềm & AI',
+    description: 'Kết nối đồng bộ phần mềm, hiệu chỉnh mô hình AI và kiểm thử bảo mật.',
+  },
+  {
+    num: '05',
+    title: 'Bàn giao & Bảo trì 24/7',
+    description: 'Đào tạo nhân sự vận hành và đồng hành hỗ trợ kỹ thuật dài hạn.',
+    isFinal: true,
   },
 ];
 
-export const INDUSTRY_CASES: IndustryCase[] = [
+export const PROJECT_CATEGORIES = [
+  'Tất cả',
+  'AI & Phần mềm',
+  'Máy chủ & Mạng',
+  'AI Camera & ITS',
+  'Bảo mật',
+] as const;
+
+export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
-    id: 'manufacturing',
-    category: 'Sản xuất',
-    label: 'Sản xuất & Nhà máy',
-    sectorCode: 'CASE · 01',
-    clientType: 'Tập đoàn Sản xuất Công nghiệp · 4 Nhà máy',
-    year: '2026',
-    headline: 'Tự động hóa kiểm tra chất lượng và điều độ sản xuất theo thời gian thực.',
-    challenge:
-      'Dữ liệu dây chuyền, bảo trì thiết bị và nhật ký kiểm định nằm rải rác trên bảng tính giấy khiến việc phát hiện lỗi sản phẩm và lập kế hoạch nguyên vật liệu luôn bị trễ nhịp.',
-    architecture:
-      'Kết nối cảm biến IoT & camera dây chuyền vào lõi Computer Vision của Long Sơn, đồng bộ trực tiếp lệnh sản xuất và cảnh báo bảo trì dự đoán về trung tâm điều hành.',
-    metrics: [
-      { value: 42, prefix: '-', suffix: '%', label: 'Thời gian dừng máy ngoài kế hoạch' },
-      { value: 99, suffix: '.4%', label: 'Độ chính xác phát hiện lỗi ngoại quan' },
-      { value: 18, prefix: '+', suffix: '%', label: 'Hiệu suất sử dụng thiết bị (OEE)' },
-    ],
-    pipelineNodes: ['Cảm biến & Camera', 'Lõi Vision AI', 'Dự báo bảo trì', 'Hệ thống MES/ERP'],
+    id: 'ai-ocr-rag',
+    category: 'AI & Phần mềm',
+    title: 'Hệ thống Số hóa Chứng từ & Trợ lý AI Tri thức Nội bộ',
+    summary:
+      'Tự động bóc tách hợp đồng, hóa đơn tiếng Việt và xây dựng trợ lý tra cứu quy định nội bộ triển khai khép kín On-Premise.',
+    outcome: 'Giảm 65% thời gian xử lý hồ sơ · 100% dữ liệu lưu trữ nội bộ',
+    tags: ['OCR Tiếng Việt', 'Enterprise RAG', 'On-Premise'],
   },
   {
-    id: 'finance',
-    category: 'Tài chính',
-    label: 'Tài chính & Doanh nghiệp',
-    sectorCode: 'CASE · 02',
-    clientType: 'Khối Tài chính & Kế toán Tập đoàn',
-    year: '2026',
-    headline: 'Số hóa chứng từ, đối soát hợp đồng và trợ lý phân tích rủi ro tức thời.',
-    challenge:
-      'Hàng nghìn hóa đơn, hợp đồng và hồ sơ thẩm định mỗi tháng tiêu tốn hàng trăm giờ kiểm tra thủ công, tiềm ẩn sai sót và kéo dài chu kỳ phê duyệt.',
-    architecture:
-      'Triển khai hệ thống IDP nhận diện tiếng Việt chuyên sâu kết hợp Enterprise RAG nội bộ trên Private Cloud, tự động bóc tách điều khoản bất thường và đối chiếu dữ liệu kế toán.',
-    metrics: [
-      { value: 76, prefix: '-', suffix: '%', label: 'Thời gian thẩm định & nhập liệu hồ sơ' },
-      { value: 12, suffix: ' giây', label: 'Thời gian rà soát hợp đồng 50 trang' },
-      { value: 100, suffix: '%', label: 'Dữ liệu xử lý khép kín nội bộ' },
-    ],
-    pipelineNodes: ['Hồ sơ & Chứng từ', 'OCR Tiếng Việt', 'Đối soát AI', 'Phê duyệt & Lưu trữ'],
+    id: 'ha-tang-mang-da-chi-nhanh',
+    category: 'Máy chủ & Mạng',
+    title: 'Hạ tầng Máy chủ & Mạng Tổng thể Doanh nghiệp Đa chi nhánh',
+    summary:
+      'Cung cấp cụm máy chủ dự phòng nóng HA và thiết kế mạng trục 10Gbps kết nối ổn định 4 văn phòng và nhà máy sản xuất.',
+    outcome: 'Độ sẵn sàng 99.95% · Kết nối thông suốt đa điểm',
+    tags: ['Rack Server', 'Core Switch', 'HA Redundancy'],
   },
   {
-    id: 'logistics',
-    category: 'Logistics',
-    label: 'Logistics & Chuỗi cung ứng',
-    sectorCode: 'CASE · 03',
-    clientType: 'Doanh nghiệp Kho vận & Phân phối Toàn quốc',
-    year: '2025',
-    headline: 'Tối ưu tuyến vận chuyển, dự báo tồn kho và số hóa toàn bộ vận đơn.',
-    challenge:
-      'Biến động nhu cầu theo mùa vụ và chứng từ giao nhận đa định dạng làm tăng chi phí vận tải rỗng và gây lệch tồn kho giữa 18 kho vùng.',
-    architecture:
-      'Xây dựng nền tảng dữ liệu chuỗi cung ứng tập trung kết hợp mô hình dự báo nhu cầu và thuật toán tối ưu điều phối đội xe theo thời gian thực.',
-    metrics: [
-      { value: 24, prefix: '-', suffix: '%', label: 'Chi phí vận chuyển trên mỗi đơn hàng' },
-      { value: 3, suffix: '.5x', label: 'Tốc độ đối soát vận đơn đa chi nhánh' },
-      { value: 31, prefix: '-', suffix: '%', label: 'Tỷ lệ hàng tồn kho quá hạn' },
-    ],
-    pipelineNodes: ['Vận đơn & GPS', 'Chuẩn hóa dữ liệu', 'Tối ưu điều phối', 'Bảng điều khiển kho'],
+    id: 'ai-camera-kcn',
+    category: 'AI Camera & ITS',
+    title: 'Hệ thống AI Camera Nhận diện Biển số & Kiểm soát An ninh',
+    summary:
+      'Triển khai hơn 120 camera IP/AI tại khu công nghiệp, tự động nhận diện biển số (ANPR), kiểm soát ra vào và cảnh báo xâm nhập.',
+    outcome: 'Độ chính xác nhận diện 97.5% · Giám sát tập trung 24/7',
+    tags: ['AI Camera', 'ANPR', 'VMS Tập trung'],
   },
   {
-    id: 'public',
-    category: 'Hành chính & Y tế',
-    label: 'Hành chính & Y tế',
-    sectorCode: 'CASE · 04',
-    clientType: 'Hệ thống Bệnh viện & Khối Hành chính Công',
-    year: '2025',
-    headline: 'Số hóa kho lưu trữ, tra cứu văn bản thông minh và hỗ trợ điều hành.',
-    challenge:
-      'Khối lượng văn bản, hồ sơ lịch sử đồ sộ lưu trữ ở nhiều định dạng cũ gây khó khăn khi tra cứu, tổng hợp báo cáo và phục vụ người dân, bệnh nhân.',
-    architecture:
-      'Số hóa hàng loạt tài liệu cũ bằng mô hình nhận diện chữ viết chính xác cao, xây dựng công cụ tra cứu ngữ nghĩa bảo mật cao theo phân cấp thẩm quyền.',
-    metrics: [
-      { value: 85, prefix: '-', suffix: '%', label: 'Thời gian tìm kiếm & trích xuất hồ sơ' },
-      { value: 24, suffix: '/7', label: 'Trợ lý giải đáp thủ tục chuẩn hóa' },
-      { value: 0, suffix: ' rò rỉ', label: 'Tuân thủ tuyệt đối phân quyền mật' },
-    ],
-    pipelineNodes: ['Kho lưu trữ giấy', 'Số hóa & Phân loại', 'Tra cứu ngữ nghĩa', 'Cổng dịch vụ số'],
+    id: 'giao-thong-its',
+    category: 'AI Camera & ITS',
+    title: 'Giải pháp Giám sát Lưu lượng & Giao thông Thông minh (ITS)',
+    summary:
+      'Phân tích mật độ phương tiện theo thời gian thực tại các nút giao trọng điểm, hỗ trợ phát hiện vi phạm và điều tiết giao thông.',
+    outcome: 'Theo dõi 24/7 theo thời gian thực · Tự động tổng hợp báo cáo',
+    tags: ['ITS Center', 'Computer Vision', 'Traffic Analytics'],
+  },
+  {
+    id: 'chuyen-doi-so-quy-trinh',
+    category: 'AI & Phần mềm',
+    title: 'Nền tảng Chuyển đổi số Quy trình Vận hành & Phê duyệt',
+    summary:
+      'Số hóa toàn bộ quy trình đề xuất, mua sắm, kho vận và tích hợp bảng điều khiển KPI trực quan cho Ban Lãnh đạo.',
+    outcome: 'Rút ngắn 60% chu kỳ phê duyệt · Minh bạch tiến độ',
+    tags: ['BPM Workflow', 'BI Dashboard', 'ERP API'],
+  },
+  {
+    id: 'bao-mat-zero-trust',
+    category: 'Bảo mật',
+    title: 'Kiến trúc Tường lửa Đa lớp & Sao lưu Chống Ransomware',
+    summary:
+      'Xây dựng hệ thống tường lửa thế hệ mới (NGFW), phân đoạn mạng nội bộ theo chuẩn Zero-Trust kết hợp sao lưu bất biến.',
+    outcome: '0 sự cố gián đoạn · Phục hồi dữ liệu nhanh chóng',
+    tags: ['NGFW Firewall', 'Zero-Trust', 'Immutable Backup'],
   },
 ];
 
-export const ROADMAP_PHASES: RoadmapPhase[] = [
+export const TECH_STACK_PILLS = [
+  'AI / Computer Vision',
+  'Camera IP & ANPR',
+  'Giao thông ITS',
+  'Server & Network',
+  'Cloud / On-Premise',
+  'An toàn Bảo mật',
+  'Chuyển đổi số',
+  'Python / Next.js',
+];
+
+export const ABOUT_PRINCIPLES = [
   {
-    step: '01',
-    duration: 'Tuần 1 – 2',
-    title: 'Khảo sát & Đánh giá Mức độ Sẵn sàng',
+    num: '01',
+    title: 'Giải pháp trọn gói một đầu mối',
     description:
-      'Đánh giá hiện trạng dữ liệu, quy trình vận hành và các điểm nghẽn chi phí lớn nhất để xác định bài toán mang lại hiệu quả nhanh và rõ ràng nhất.',
-    deliverable: 'Báo cáo chẩn đoán & Lộ trình ưu tiên',
+      'Kết hợp đồng bộ từ thiết bị phần cứng (máy chủ, mạng, camera) đến phần mềm quản trị và trí tuệ nhân tạo, đảm bảo tính tương thích tuyệt đối.',
   },
   {
-    step: '02',
-    duration: 'Tuần 3 – 5',
-    title: 'Thiết kế Kiến trúc & Nguyên mẫu (PoC)',
+    num: '02',
+    title: 'Ưu tiên bảo mật & chủ quyền dữ liệu',
     description:
-      'Xây dựng kiến trúc dữ liệu, chuẩn bảo mật và phiên bản chạy thử nghiệm trực tiếp trên tập dữ liệu thực tế của doanh nghiệp để kiểm chứng độ chính xác.',
-    deliverable: 'Kiến trúc kỹ thuật & Bản PoC đo đếm được',
+      'Mọi hệ thống đều hỗ trợ triển khai độc lập tại phòng máy chủ nội bộ (On-Premise) hoặc Private Cloud với phân quyền chặt chẽ.',
   },
   {
-    step: '03',
-    duration: 'Tuần 6 – 12',
-    title: 'Phát triển, Huấn luyện & Tích hợp',
+    num: '03',
+    title: 'Tích hợp linh hoạt vào hệ thống sẵn có',
     description:
-      'Triển khai hệ thống lõi, tinh chỉnh mô hình AI theo ngôn ngữ nghiệp vụ riêng và tích hợp hai chiều với phần mềm ERP/CRM hiện có.',
-    deliverable: 'Hệ thống vận hành chính thức (Production)',
+      'Kiến trúc mở cho phép kết nối từng giai đoạn vào hạ tầng mạng, ERP hay phần mềm kế toán hiện hữu mà không làm gián đoạn hoạt động.',
   },
   {
-    step: '04',
-    duration: 'Liên tục',
-    title: 'Vận hành, Đào tạo & Mở rộng Quy mô',
+    num: '04',
+    title: 'Chuyển giao làm chủ & bảo trì 24/7',
     description:
-      'Đào tạo đội ngũ vận hành nội bộ, thiết lập giám sát hiệu năng tự động và tiếp tục mở rộng các mô-đun số hóa sang toàn bộ tổ chức.',
-    deliverable: 'Chuyển giao làm chủ & SLA đồng hành',
+      'Đào tạo đầy đủ cho đội ngũ nội bộ của khách hàng, bàn giao tài liệu kỹ thuật rõ ràng và duy trì cam kết hỗ trợ lâu dài.',
   },
 ];
 
-export const INFRA_SPECS = [
+export const DEPLOYMENT_MODELS = [
   {
-    code: 'SPEC · 01',
-    label: 'Chủ quyền dữ liệu',
-    value: '100% On-Premise / Private Cloud',
-    note: 'Dữ liệu doanh nghiệp không bao giờ được dùng để huấn luyện mô hình công cộng.',
-  },
-  {
-    code: 'SPEC · 02',
-    label: 'Hiệu năng & Độ sẵn sàng',
-    value: '99.95% Uptime · < 350ms',
-    note: 'Kiến trúc dự phòng đa nút, giám sát độ trễ và cảnh báo sự cố theo thời gian thực.',
-  },
-  {
-    code: 'SPEC · 03',
-    label: 'Khả năng kết nối',
-    value: 'REST · GraphQL · Webhook · ERP',
-    note: 'Tương thích chuẩn mở với SAP, Oracle, Microsoft 365, Base, MISA và hệ thống nội bộ.',
-  },
-  {
-    code: 'SPEC · 04',
-    label: 'Kiểm soát & Tuân thủ',
-    value: 'RBAC · Mã hóa AES-256 · Audit Log',
-    note: 'Phân quyền chi tiết tới từng nhóm tài liệu, lưu vết đầy đủ mọi truy vấn và phê duyệt.',
-  },
-];
-
-export const ABOUT_VALUES = [
-  {
-    index: '/0.1',
-    title: 'Kỹ thuật chính xác trước khẩu hiệu',
+    code: '01 · ON-PREMISE',
+    title: 'Triển khai nội bộ (On-Premise)',
     description:
-      'Chúng tôi đo giá trị của công nghệ bằng thời gian tiết kiệm được, tỷ lệ sai sót giảm xuống và sự ổn định của hệ thống sau 12 tháng vận hành.',
+      'Cài đặt hoàn toàn tại phòng máy chủ của doanh nghiệp hoặc cơ quan, đảm bảo kiểm soát vật lý và chủ quyền dữ liệu tuyệt đối.',
   },
   {
-    index: '/0.2',
-    title: 'Hiểu sâu nghiệp vụ doanh nghiệp Việt',
+    code: '02 · PRIVATE CLOUD',
+    title: 'Đám mây riêng biệt (Private Cloud)',
     description:
-      'Từ đặc thù hóa đơn chứng từ, quy trình kế toán – phê duyệt nhiều tầng cho tới tiếng Việt chuyên ngành, mọi giải pháp đều được thiết kế sát thực tế bản địa.',
+      'Hạ tầng đám mây biệt lập, mở rộng tài nguyên nhanh chóng và thuận tiện cho doanh nghiệp có nhiều chi nhánh, nhà máy.',
   },
   {
-    index: '/0.3',
-    title: 'Minh bạch và kiểm soát tuyệt đối',
+    code: '03 · HYBRID',
+    title: 'Kiến trúc kết hợp (Hybrid)',
     description:
-      'Không giấu thuật toán sau lời hứa mơ hồ. Khách hàng nắm rõ kiến trúc dữ liệu, chi phí hạ tầng và toàn quyền sở hữu dữ liệu của mình.',
-  },
-  {
-    index: '/0.4',
-    title: 'Đồng hành tới khi đội ngũ làm chủ',
-    description:
-      'Long Sơn không bàn giao một hệ thống đóng kín rồi rời đi. Chúng tôi đào tạo đội ngũ công nghệ nội bộ để doanh nghiệp chủ động phát triển dài hạn.',
+      'Giữ dữ liệu nhạy cảm và hệ thống lõi tại chỗ, đồng thời kết nối linh hoạt lớp giám sát từ xa và phân tích AI theo nhu cầu.',
   },
 ];

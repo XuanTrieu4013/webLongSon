@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Be_Vietnam_Pro, JetBrains_Mono, Newsreader } from 'next/font/google';
+import { Be_Vietnam_Pro, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -7,18 +7,16 @@ import { ScrollProgress } from '@/components/ScrollProgress';
 
 const beVietnam = Be_Vietnam_Pro({
   subsets: ['latin', 'vietnamese'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['500', '600', '700'],
   variable: '--font-be-vietnam',
   display: 'swap',
 });
 
-const newsreader = Newsreader({
+const inter = Inter({
   subsets: ['latin', 'vietnamese'],
-  weight: ['300', '400', '500'],
-  style: ['normal', 'italic'],
-  variable: '--font-newsreader',
+  weight: ['400', '500', '600'],
+  variable: '--font-inter',
   display: 'swap',
-  adjustFontFallback: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -30,11 +28,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Long Sơn — Công nghệ, Trí tuệ Nhân tạo & Số hóa Doanh nghiệp',
-    template: '%s | Long Sơn',
+    default: 'LONGSON INVEST — Hạ tầng số, Trí tuệ Nhân tạo & Giải pháp Công nghệ',
+    template: '%s | LONGSON INVEST',
   },
   description:
-    'Long Sơn thiết kế và triển khai hạ tầng Trí tuệ Nhân tạo, nền tảng dữ liệu và giải pháp số hóa toàn diện cho doanh nghiệp và tổ chức tại Việt Nam.',
+    'Công ty TNHH Đầu tư Hạ tầng và Thương mại Long Sơn (LONGSON INVEST) cung cấp giải pháp phần mềm & AI, máy chủ – mạng doanh nghiệp, chuyển đổi số, camera IP/AI, giao thông thông minh (ITS) và an toàn bảo mật hệ thống.',
 };
 
 export default function RootLayout({
@@ -45,12 +43,12 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${beVietnam.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+      className={`${beVietnam.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-sans bg-paper text-ink antialiased selection:bg-ink selection:text-paper min-h-screen flex flex-col">
+      <body className="font-sans bg-pageBase text-inkBody antialiased selection:bg-navyBtn selection:text-white min-h-screen flex flex-col">
         <ScrollProgress />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 pt-16">{children}</main>
         <Footer />
       </body>
     </html>

@@ -1,42 +1,49 @@
 import Link from 'next/link';
-import { NAV_LINKS } from '@/data/content';
+import { COMPANY_INFO, CORE_SERVICES, NAV_LINKS } from '@/data/content';
 
 export function Footer() {
   return (
-    <footer className="bg-obsidian text-paper pt-20 pb-10 border-t border-hairlineDark">
-      <div className="max-w-[1320px] mx-auto px-6 md:px-10">
-        {/* Top 4-column directory */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-hairlineDark">
-          <div className="md:col-span-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/50">
-              LONG SƠN · AI & SỐ HÓA DOANH NGHIỆP
+    <footer className="bg-ice border-t border-borderLine text-inkBody">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-14 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-borderLine">
+          {/* Brand & Address */}
+          <div className="md:col-span-5 space-y-3">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-navyBtn text-white flex items-center justify-center font-display font-bold text-xs">
+                LS
+              </span>
+              <span className="font-display font-bold text-base text-navy tracking-wide">
+                {COMPANY_INFO.shortName}
+              </span>
+            </div>
+            <p className="font-semibold text-sm text-navy leading-snug">
+              {COMPANY_INFO.fullNameVi}
             </p>
-            <h2 className="mt-4 font-serif text-2xl sm:text-3xl leading-[1.2] text-paper max-w-[400px]">
-              Xây dựng hạ tầng công nghệ vững chắc cho doanh nghiệp Việt Nam bước vào kỷ nguyên AI.
-            </h2>
-            <div className="mt-8">
-              <Link
-                href="/lien-he"
-                className="inline-flex items-center gap-3 bg-paper text-obsidian px-6 py-3 text-xs font-mono uppercase tracking-[0.14em] hover:bg-paperAlt transition-colors group"
-              >
-                <span>Bắt đầu trao đổi</span>
-                <span className="transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
-              </Link>
+            <p className="text-xs sm:text-sm text-inkMuted leading-relaxed max-w-md">
+              Trụ sở chính: {COMPANY_INFO.address}
+            </p>
+            <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs font-medium text-tealBrand">
+              <a href={COMPANY_INFO.phoneHref} className="hover:underline">
+                {COMPANY_INFO.phone}
+              </a>
+              <span className="text-borderLine">·</span>
+              <a href={COMPANY_INFO.emailHref} className="hover:underline">
+                {COMPANY_INFO.email}
+              </a>
             </div>
           </div>
 
-          <div className="md:col-span-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/45 mb-5">
-              ĐIỀU HƯỚNG
+          {/* Quick Links */}
+          <div className="md:col-span-3 space-y-3">
+            <p className="font-display font-bold text-xs uppercase tracking-wider text-navy">
+              Liên kết nhanh
             </p>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5 text-sm text-inkMuted">
               {NAV_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-paper/75 hover:text-paper transition-colors"
+                    className="hover:text-navy transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -45,59 +52,35 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/45 mb-5">
-              TRỤ CỘT
+          {/* 6 Core Pillars */}
+          <div className="md:col-span-4 space-y-3">
+            <p className="font-display font-bold text-xs uppercase tracking-wider text-navy">
+              6 Lĩnh vực trọng tâm
             </p>
-            <ul className="space-y-3 text-sm text-paper/75">
-              <li>
-                <Link href="/giai-phap#ai-ung-dung" className="hover:text-paper transition-colors">
-                  Trí tuệ nhân tạo
-                </Link>
-              </li>
-              <li>
-                <Link href="/giai-phap#so-hoa" className="hover:text-paper transition-colors">
-                  Số hóa & ERP/CRM
-                </Link>
-              </li>
-              <li>
-                <Link href="/giai-phap#du-lieu" className="hover:text-paper transition-colors">
-                  Nền tảng Dữ liệu
-                </Link>
-              </li>
-              <li>
-                <Link href="/giai-phap#ha-tang" className="hover:text-paper transition-colors">
-                  Hạ tầng & Bảo mật
-                </Link>
-              </li>
+            <ul className="space-y-2 text-sm text-inkMuted">
+              {CORE_SERVICES.map((svc) => (
+                <li key={svc.id}>
+                  <Link
+                    href={`/giai-phap#${svc.id}`}
+                    className="hover:text-navy transition-colors inline-flex items-baseline gap-2"
+                  >
+                    <span className="font-mono text-xs text-tealBrand font-semibold">
+                      {svc.num}
+                    </span>
+                    <span>{svc.shortLabel}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
-
-          <div className="md:col-span-3">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/45 mb-5">
-              LIÊN HỆ
-            </p>
-            <div className="space-y-3 text-sm text-paper/75">
-              <p>contact@longson.vn</p>
-              <p>024 3999 8868 · 028 3888 6699</p>
-              <p className="text-paper/55 text-xs leading-relaxed pt-2">
-                Văn phòng Hà Nội: Quận Cầu Giấy, Hà Nội
-                <br />
-                Văn phòng TP.HCM: Quận 1, TP. Hồ Chí Minh
-              </p>
-            </div>
           </div>
         </div>
 
-        {/* Monumental Typographic Brand Lockup */}
-        <div className="pt-12 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <p className="font-serif text-[3.5rem] sm:text-[5.5rem] lg:text-[7.5rem] leading-[0.88] tracking-[-0.03em] text-paper/95 select-none">
-            Long Sơn.
+        {/* Bottom Copyright */}
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-inkMuted">
+          <p>© {new Date().getFullYear()} {COMPANY_INFO.shortName}. All rights reserved.</p>
+          <p className="font-mono text-[11px]">
+            Hạ tầng số · Trí tuệ Nhân tạo · AI Camera · ITS · Bảo mật
           </p>
-          <div className="font-mono text-[11px] text-paper/45 space-y-1 sm:text-right">
-            <p>© {new Date().getFullYear()} CÔNG TY CÔNG NGHỆ LONG SƠN</p>
-            <p>ALL RIGHTS RESERVED · ENTERPRISE AI & DIGITAL TRANSFORMATION</p>
-          </div>
         </div>
       </div>
     </footer>

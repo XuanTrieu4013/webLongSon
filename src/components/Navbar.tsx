@@ -4,45 +4,37 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { NAV_LINKS } from '@/data/content';
-import { EDITORIAL_EASE } from '@/lib/motion';
+import { COMPANY_INFO, NAV_LINKS } from '@/data/content';
+import { SMOOTH_EASE } from '@/lib/motion';
 
 export function Navbar() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled || mobileOpen
-          ? 'bg-paper/92 backdrop-blur-md border-b border-hairline'
-          : 'bg-paper/40 backdrop-blur-[2px] border-b border-transparent'
-      }`}
-    >
-      <div className="max-w-[1320px] mx-auto px-6 md:px-10 h-[74px] flex items-center justify-between">
-        {/* Wordmark — pure typography, zero icons */}
-        <Link href="/" className="group flex items-baseline gap-3 focus:outline-none">
-          <span className="font-sans font-semibold tracking-[0.16em] text-[14px] uppercase text-ink">
-            LONG SƠN
+    <header className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-borderLine">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        {/* Brand Wordmark */}
+        <Link href="/" className="flex items-center gap-2.5 focus:outline-none group">
+          <span className="w-8 h-8 rounded-lg bg-navyBtn text-white flex items-center justify-center font-display font-bold text-xs tracking-wider transition-transform duration-200 group-hover:scale-[1.03]">
+            LS
           </span>
-          <span className="hidden sm:inline-block font-mono text-[10.5px] text-inkSubtle tracking-[0.14em]">
-            AI · SỐ HÓA
-          </span>
+          <div>
+            <span className="block font-display font-bold text-sm tracking-wide text-navy leading-none">
+              {COMPANY_INFO.shortName}
+            </span>
+            <span className="hidden sm:block text-[11px] text-inkMuted leading-none mt-1">
+              Công nghệ · Hạ tầng · AI
+            </span>
+          </div>
         </Link>
 
-        {/* Desktop Nav with Animated Active Indicator */}
-        <nav className="hidden lg:flex items-center gap-9" aria-label="Điều hướng chính">
+        {/* Desktop Nav */}
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Điều hướng chính">
           {NAV_LINKS.map((item) => {
             const isActive =
               item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
@@ -50,16 +42,18 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative text-[13.5px] py-1.5 transition-colors duration-300 ${
-                  isActive ? 'text-ink font-medium' : 'text-inkMuted hover:text-ink'
+                className={`relative text-[13.5px] py-1 transition-colors duration-200 ${
+                  isActive
+                    ? 'text-navy font-semibold'
+                    : 'text-inkMuted hover:text-navy font-medium'
                 }`}
               >
                 {item.label}
                 {isActive && (
                   <motion.span
-                    layoutId="navActiveUnderline"
-                    transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-                    className="absolute left-0 right-0 -bottom-[2px] h-[1.5px] bg-ink"
+                    layoutId="navbarActiveLine"
+                    transition={{ duration: 0.35, ease: SMOOTH_EASE }}
+                    className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-navy"
                   />
                 )}
               </Link>
@@ -67,26 +61,29 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right CTA + Mobile Menu Button */}
-        <div className="flex items-center gap-3">
+        {/* Right Hotline + CTA + Mobile Button */}
+        <div className="flex items-center gap-2.5">
+          <a
+            href={COMPANY_INFO.phoneHref}
+            className="hidden sm:inline-flex items-center font-mono text-xs font-medium text-tealBrand bg-ice hover:bg-iceHover border border-iceBorder px-3 py-2 rounded-lg transition-colors"
+          >
+            {COMPANY_INFO.phone}
+          </a>
           <Link
             href="/lien-he"
-            className="hidden sm:inline-flex items-center gap-2.5 bg-ink text-paper px-5 py-2.5 text-[13px] font-medium tracking-wide hover:bg-obsidianSoft transition-colors duration-300 group"
+            className="hidden sm:inline-flex items-center bg-navyBtn hover:bg-navy text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors active:scale-[0.99]"
           >
-            <span>Đặt lịch tư vấn</span>
-            <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-              →
-            </span>
+            Tư vấn giải pháp
           </Link>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden font-mono text-[11px] uppercase tracking-[0.16em] text-ink border border-hairline px-3.5 py-2 hover:border-ink transition-colors"
+            className="lg:hidden font-mono text-xs font-semibold uppercase tracking-wider text-navy border border-borderLine px-3 py-2 rounded-lg hover:border-navy transition-colors"
             aria-expanded={mobileOpen}
             aria-label="Mở trình đơn điều hướng"
           >
-            {mobileOpen ? 'ĐÓNG' : 'MENU'}
+            {mobileOpen ? 'Đóng' : 'Menu'}
           </button>
         </div>
       </div>
@@ -98,33 +95,41 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-            className="lg:hidden bg-paper border-b border-hairline overflow-hidden"
+            transition={{ duration: 0.3, ease: SMOOTH_EASE }}
+            className="lg:hidden bg-white border-b border-borderLine overflow-hidden"
           >
-            <div className="px-6 py-6 flex flex-col gap-3">
-              {NAV_LINKS.map((item, idx) => {
+            <div className="px-5 py-5 flex flex-col gap-2">
+              {NAV_LINKS.map((item) => {
                 const isActive =
                   item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-baseline justify-between py-2.5 border-b border-hairline/70 text-base ${
-                      isActive ? 'text-ink font-medium' : 'text-inkMuted'
+                    className={`px-3 py-2.5 rounded-lg text-sm transition-colors ${
+                      isActive
+                        ? 'bg-ice text-navy font-semibold'
+                        : 'text-inkMuted hover:bg-pageBase hover:text-navy'
                     }`}
                   >
-                    <span>{item.label}</span>
-                    <span className="font-mono text-xs text-inkSubtle">/0.{idx + 1}</span>
+                    {item.label}
                   </Link>
                 );
               })}
-              <Link
-                href="/lien-he"
-                className="mt-3 inline-flex items-center justify-between bg-ink text-paper px-5 py-3.5 text-sm font-medium"
-              >
-                <span>Đặt lịch tư vấn kiến trúc</span>
-                <span>→</span>
-              </Link>
+              <div className="pt-3 mt-2 border-t border-iceHover flex flex-col gap-2">
+                <a
+                  href={COMPANY_INFO.phoneHref}
+                  className="text-center font-mono text-xs font-semibold text-tealBrand bg-ice border border-iceBorder py-2.5 rounded-lg"
+                >
+                  Hotline: {COMPANY_INFO.phone}
+                </a>
+                <Link
+                  href="/lien-he"
+                  className="text-center bg-navyBtn text-white text-sm font-semibold py-2.5 rounded-lg"
+                >
+                  Tư vấn giải pháp →
+                </Link>
+              </div>
             </div>
           </motion.div>
         )}

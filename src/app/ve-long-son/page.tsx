@@ -1,126 +1,122 @@
-'use client';
-
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { PageTransition } from '@/components/PageTransition';
-import { ABOUT_VALUES } from '@/data/content';
-import { EDITORIAL_EASE, revealUp } from '@/lib/motion';
+import { ABOUT_PILLARS, ABOUT_PRINCIPLES, COMPANY_INFO } from '@/data/content';
+
+export const metadata: Metadata = {
+  title: 'Giới thiệu',
+  description:
+    'Giới thiệu về Công ty TNHH Đầu tư Hạ tầng và Thương mại Long Sơn (LONGSON INVEST) — tầm nhìn, sứ mệnh và nguyên tắc triển khai công nghệ.',
+};
 
 export default function AboutPage() {
   return (
     <PageTransition>
-      {/* Editorial Mission Hero */}
-      <section className="pt-36 pb-20 editorial-grid-bg border-b border-hairline">
-        <div className="max-w-[1320px] mx-auto px-6 md:px-10">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-terracotta mb-5">
-            VỀ CÔNG TY CÔNG NGHỆ LONG SƠN
-          </p>
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-[3.85rem] leading-[1.08] tracking-[-0.025em] text-ink max-w-[900px]">
-            Chúng tôi tin công nghệ bền vững nhất là công nghệ{' '}
-            <span className="italic text-inkMuted">giải quyết trọn vẹn bài toán thật.</span>
+      {/* Breadcrumb & Hero */}
+      <section className="tech-grid-bg py-16 md:py-20 border-b border-borderLine">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-5">
+          <nav className="font-mono text-xs text-inkMuted" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-navy">
+              Trang chủ
+            </Link>{' '}
+            /{' '}
+            <span className="text-tealBrand font-semibold">Giới thiệu</span>
+          </nav>
+
+          <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-[2.75rem] text-navy leading-[1.16] max-w-3xl tracking-[-0.02em]">
+            Đối tác công nghệ đồng hành xây dựng hạ tầng số và trí tuệ nhân tạo bền vững.
           </h1>
-          <p className="mt-8 text-base sm:text-lg leading-[1.8] text-inkMuted max-w-[680px] font-light">
-            Long Sơn được thành lập bởi đội ngũ kiến trúc sư hệ thống, kỹ sư dữ liệu và
-            chuyên gia trí tuệ nhân tạo với mục tiêu thu hẹp khoảng cách giữa công nghệ AI
-            tiên tiến và thực tiễn vận hành của doanh nghiệp Việt Nam.
+
+          <p className="text-base sm:text-[17px] text-inkMuted leading-[1.7] max-w-2xl">
+            {COMPANY_INFO.fullNameVi} ({COMPANY_INFO.shortName}) hoạt động từ năm{' '}
+            {COMPANY_INFO.foundedYear} tại Hà Nội, tập trung cung cấp giải pháp đồng bộ
+            giữa hạ tầng thiết bị CNTT, hệ thống an ninh – giao thông thông minh và phần
+            mềm AI cho doanh nghiệp và tổ chức.
           </p>
         </div>
       </section>
 
-      {/* Earth-Tone Editorial Statement Block */}
-      <section className="py-20 bg-paper">
-        <div className="max-w-[1320px] mx-auto px-6 md:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 border border-hairline">
-            <div className="lg:col-span-7 bg-slateBlock text-paper p-10 sm:p-14 flex flex-col justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/65">
-                SỨ MỆNH · LONG SƠN
-              </span>
-              <blockquote className="mt-8 font-serif text-2xl sm:text-3xl md:text-[2.15rem] leading-[1.28] text-paper">
-                “Mọi doanh nghiệp đều xứng đáng sở hữu một hạ tầng dữ liệu sạch và hệ thống
-                trí tuệ nhân tạo minh bạch, an toàn, phục vụ trực tiếp cho hiệu quả kinh
-                doanh thay vì chỉ là những bản trình diễn ngắn hạn.”
-              </blockquote>
-              <p className="mt-10 font-mono text-xs text-paper/70 tracking-wider">
-                BAN LÃNH ĐẠO KỸ THUẬT · LONG SƠN
-              </p>
-            </div>
+      {/* Vision, Mission, Values */}
+      <section className="bg-ice py-16 md:py-20 border-b border-borderLine">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-8">
+          <div>
+            <p className="font-display text-xs font-semibold uppercase tracking-wider text-tealBrand">
+              ĐỊNH HƯỚNG PHÁT TRIỂN
+            </p>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-navy mt-1">
+              Tầm nhìn · Sứ mệnh · Giá trị cốt lõi
+            </h2>
+          </div>
 
-            <div className="lg:col-span-5 bg-paperAlt p-10 sm:p-14 flex flex-col justify-between">
-              <div className="space-y-8">
-                <div className="pb-6 border-b border-hairline">
-                  <p className="font-serif text-4xl sm:text-5xl text-ink">40+</p>
-                  <p className="mt-2 text-sm text-inkMuted">
-                    Kỹ sư AI, Kiến trúc sư Dữ liệu & Chuyên gia Chuyển đổi số chuyên trách
-                  </p>
-                </div>
-                <div className="pb-6 border-b border-hairline">
-                  <p className="font-serif text-4xl sm:text-5xl text-ink">100%</p>
-                  <p className="mt-2 text-sm text-inkMuted">
-                    Dự án bàn giao kèm tài liệu kiến trúc, mã nguồn chuẩn hóa và đào tạo làm chủ
-                  </p>
-                </div>
-                <div>
-                  <p className="font-serif text-4xl sm:text-5xl text-ink">2 Trung tâm</p>
-                  <p className="mt-2 text-sm text-inkMuted">
-                    Đội ngũ triển khai trực tiếp tại Hà Nội và TP. Hồ Chí Minh
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {ABOUT_PILLARS.map((item) => (
+              <div
+                key={item.code}
+                className="bg-white border border-borderLine rounded-2xl p-6 sm:p-7 space-y-3"
+              >
+                <span className="font-mono text-xs font-bold text-tealBrand">
+                  {item.code}
+                </span>
+                <h3 className="font-display font-bold text-lg text-navy">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-inkMuted leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4 Engineering Principles */}
+      <section className="bg-white py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
+          <div className="max-w-2xl">
+            <p className="font-display text-xs font-semibold uppercase tracking-wider text-tealBrand">
+              NĂNG LỰC &amp; CAM KẾT
+            </p>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-navy mt-1">
+              4 Nguyên tắc triển khai của đội ngũ kỹ sư Long Sơn
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {ABOUT_PRINCIPLES.map((item) => (
+              <div
+                key={item.num}
+                className="border border-borderLine rounded-2xl p-6 flex items-start gap-4"
+              >
+                <span className="font-mono text-sm font-bold bg-ice text-tealBrand px-2.5 py-1 rounded-md shrink-0">
+                  {item.num}
+                </span>
+                <div className="space-y-1.5">
+                  <h3 className="font-display font-bold text-base text-navy">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-inkMuted leading-relaxed">
+                    {item.description}
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Four Numbered Core Values */}
-      <section className="py-20 md:py-28 bg-paperAlt/50 border-t border-hairline">
-        <div className="max-w-[1320px] mx-auto px-6 md:px-10">
-          <motion.div
-            variants={revealUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="pb-12 border-b border-ink"
-          >
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-inkSubtle mb-3">
-              GIÁ TRỊ CỐT LÕI
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-ink">
-              Cách đội ngũ Long Sơn làm việc với khách hàng.
-            </h2>
-          </motion.div>
-
-          <div className="divide-y divide-hairline border-b border-hairline">
-            {ABOUT_VALUES.map((val, idx) => (
-              <motion.div
-                key={val.index}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7, delay: idx * 0.08, ease: EDITORIAL_EASE }}
-                className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline"
-              >
-                <div className="md:col-span-2 font-mono text-sm text-terracotta">
-                  {val.index}
-                </div>
-                <div className="md:col-span-4">
-                  <h3 className="font-serif text-2xl text-ink">{val.title}</h3>
-                </div>
-                <div className="md:col-span-6">
-                  <p className="text-[15px] leading-[1.75] text-inkMuted">{val.description}</p>
-                </div>
-              </motion.div>
             ))}
           </div>
 
-          <div className="mt-16 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <p className="font-serif text-2xl sm:text-3xl text-ink">
-              Sẵn sàng trao đổi về bài toán công nghệ của doanh nghiệp bạn?
-            </p>
+          {/* Bottom CTA */}
+          <div className="bg-ice border border-iceBorder rounded-2xl p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-navy">
+                Cần tư vấn giải pháp công nghệ hoặc hạ tầng cho đơn vị của bạn?
+              </h3>
+              <p className="text-sm text-inkMuted mt-1">
+                Liên hệ trực tiếp {COMPANY_INFO.phone} hoặc gửi yêu cầu để nhận phản hồi trong 24 giờ.
+              </p>
+            </div>
             <Link
               href="/lien-he"
-              className="inline-flex items-center gap-3 bg-ink text-paper px-7 py-4 text-sm font-medium hover:bg-obsidianSoft transition-colors w-fit shrink-0"
+              className="inline-flex items-center justify-center gap-2 bg-navyBtn hover:bg-navy text-white text-sm font-semibold px-6 py-3.5 rounded-xl transition-colors shrink-0"
             >
-              <span>Kết nối với Long Sơn</span>
+              <span>Liên hệ ngay</span>
               <span>→</span>
             </Link>
           </div>
