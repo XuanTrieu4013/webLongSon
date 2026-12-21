@@ -24,7 +24,7 @@ export default function AboutPage() {
             <span className="text-tealBrand font-semibold">Giới thiệu</span>
           </nav>
 
-          <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-[2.75rem] text-navy leading-[1.16] max-w-3xl tracking-[-0.02em]">
+          <h1 className="font-display font-bold text-3xl/[1.32] sm:text-4xl/[1.32] md:text-[2.6rem]/[1.34] text-navy max-w-3xl tracking-[-0.015em]">
             Đối tác công nghệ đồng hành xây dựng hạ tầng số và trí tuệ nhân tạo bền vững.
           </h1>
 

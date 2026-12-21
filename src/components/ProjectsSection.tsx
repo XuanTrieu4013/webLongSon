@@ -38,7 +38,7 @@ export function ProjectsSection({
               <p className="font-display text-xs font-semibold uppercase tracking-wider text-tealBrand">
                 DỰ ÁN TIÊU BIỂU
               </p>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl md:text-[2.15rem] text-navy mt-1.5 tracking-[-0.015em]">
+              <h2 className="font-display font-bold text-2xl/[1.3] sm:text-3xl/[1.3] md:text-[2.15rem]/[1.3] text-navy mt-1.5 tracking-[-0.015em]">
                 Các bài toán &amp; mô hình triển khai thực tế
               </h2>
             </div>

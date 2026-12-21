@@ -39,7 +39,7 @@ export function HeroShowcase() {
             </span>
           </div>
 
-          <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.18] tracking-[-0.02em] text-navy uppercase">
+          <h1 className="font-display font-bold text-3xl/[1.35] sm:text-4xl/[1.35] lg:text-[2.6rem]/[1.38] tracking-[-0.01em] text-navy uppercase">
             Hạ tầng số &amp; Trí tuệ Nhân tạo kiến tạo vận hành bền vững
           </h1>
 

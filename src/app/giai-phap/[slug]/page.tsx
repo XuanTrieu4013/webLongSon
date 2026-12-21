@@ -58,7 +58,7 @@ export default function ServiceDetailPage({
                 </span>
               </div>
 
-              <h1 className="font-display font-bold text-3xl sm:text-4xl text-navy leading-[1.18] tracking-[-0.02em]">
+              <h1 className="font-display font-bold text-3xl/[1.32] sm:text-4xl/[1.34] text-navy tracking-[-0.015em]">
                 {service.title}
               </h1>
 

@@ -22,7 +22,7 @@ export default function HomePage() {
               <p className="font-display text-xs font-semibold uppercase tracking-wider text-tealBrand">
                 GIỚI THIỆU VỀ LONGSON INVEST
               </p>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl md:text-[2.15rem] text-navy mt-1.5 tracking-[-0.015em]">
+              <h2 className="font-display font-bold text-2xl/[1.3] sm:text-3xl/[1.3] md:text-[2.15rem]/[1.3] text-navy mt-1.5 tracking-[-0.015em]">
                 Kết hợp năng lực Công nghệ lõi &amp; Triển khai Hạ tầng thực tế
               </h2>
               <p className="text-sm sm:text-base text-inkMuted mt-3 leading-relaxed">

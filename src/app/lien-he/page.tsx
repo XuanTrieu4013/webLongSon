@@ -22,7 +22,7 @@ export default function ContactPage() {
             <span className="text-tealBrand font-semibold">Liên hệ</span>
           </nav>
 
-          <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-[2.75rem] text-navy leading-[1.16] max-w-3xl tracking-[-0.02em]">
+          <h1 className="font-display font-bold text-3xl/[1.32] sm:text-4xl/[1.32] md:text-[2.6rem]/[1.34] text-navy max-w-3xl tracking-[-0.015em]">
             Kết nối cùng đội ngũ kỹ sư Long Sơn
           </h1>
 
