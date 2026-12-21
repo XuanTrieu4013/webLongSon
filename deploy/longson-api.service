@@ -1,0 +1,36 @@
+[Unit]
+Description=Long Son Invest FastAPI Backend Service
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/longson.vn/backend
+EnvironmentFile=-/var/www/longson.vn/.env
+EnvironmentFile=-/var/www/longson.vn/backend/.env
+Environment="PYTHONUNBUFFERED=1"
+Environment="PYTHONDONTWRITEBYTECODE=1"
+Environment="MALLOC_ARENA_MAX=2"
+# 1 worker is optimal on 1-core shared VPS (async FastAPI + Nginx micro-cache)
+ExecStart=/var/www/longson.vn/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8001 --workers 1 --backlog 512 --limit-concurrency 200 --timeout-keep-alive 15 --timeout-graceful-shutdown 10 --no-access-log
+Restart=always
+RestartSec=3
+LimitNOFILE=4096
+
+# Shared-VPS Resource Guardrails (co-hosted with CekaTech on 1.9GB RAM VPS)
+MemoryHigh=140M
+MemoryMax=190M
+CPUQuota=45%
+TasksMax=64
+Nice=5
+OOMScoreAdjust=300
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/www/longson.vn/backend
+
+[Install]
+WantedBy=multi-user.target

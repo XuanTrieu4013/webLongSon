@@ -1,0 +1,40 @@
+[Unit]
+Description=Long Son Invest Next.js Standalone Frontend Service
+After=network.target longson-api.service
+Wants=longson-api.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/longson.vn/frontend/.next/standalone
+EnvironmentFile=-/var/www/longson.vn/.env
+EnvironmentFile=-/var/www/longson.vn/frontend/.env.local
+Environment="NODE_ENV=production"
+Environment="PORT=3001"
+Environment="HOSTNAME=127.0.0.1"
+Environment="BACKEND_INTERNAL_URL=http://127.0.0.1:8001/api/v1"
+Environment="NODE_OPTIONS=--max-old-space-size=224"
+Environment="UV_THREADPOOL_SIZE=2"
+Environment="NEXT_TELEMETRY_DISABLED=1"
+ExecStart=/usr/bin/env node /var/www/longson.vn/frontend/.next/standalone/server.js
+Restart=always
+RestartSec=3
+LimitNOFILE=4096
+
+# Shared-VPS Resource Guardrails (co-hosted with CekaTech on 1.9GB RAM VPS)
+MemoryHigh=220M
+MemoryMax=280M
+CPUQuota=55%
+TasksMax=64
+Nice=5
+OOMScoreAdjust=300
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/www/longson.vn/frontend/.next/standalone/.next/cache
+
+[Install]
+WantedBy=multi-user.target

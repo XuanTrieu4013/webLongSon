@@ -1,0 +1,163 @@
+name: CD
+
+# Tự động deploy sau khi workflow "CI" pass trên nhánh main,
+# hoặc bấm tay (workflow_dispatch) để deploy khi cần.
+# Tối ưu cho VPS 1 Core / 1.9GB RAM dùng chung nhiều dự án (chung VPS với CekaTech):
+# Build Next.js standalone ngay trên GitHub Actions rồi gửi bản nén nhẹ sang VPS
+# (không chạy npm ci / npm run build trên VPS -> không gây tràn RAM / treo dự án khác).
+# Mặc định chạy cổng riêng Web 3001 / API 8001 (tùy chỉnh qua GitHub Variables).
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cd-deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: CD — Build Standalone & Deploy VPS
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build Next.js standalone bundle on GitHub Runner
+        working-directory: frontend
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://longson.vn' }}
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'https://longson.vn/api/v1' }}
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          test -f .next/standalone/server.js
+          mkdir -p .next/standalone/.next
+          cp -r .next/static .next/standalone/.next/static
+          cp -r public .next/standalone/public
+          tar -czf /tmp/longson-web-standalone.tar.gz -C .next standalone
+          ls -lh /tmp/longson-web-standalone.tar.gz
+
+      - name: Upload standalone bundle to VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+          VPS_SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          KEY_FILE="$(mktemp)"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          chmod 600 "$KEY_FILE"
+          printf '%s\n' "$VPS_SSH_PRIVATE_KEY" | tr -d '\r' > "$KEY_FILE"
+          scp -i "$KEY_FILE" -P "$VPS_PORT" -o StrictHostKeyChecking=accept-new -o BatchMode=yes \
+            /tmp/longson-web-standalone.tar.gz "${VPS_USER}@${VPS_HOST}:/tmp/longson-web-standalone.tar.gz"
+
+      - name: Deploy via SSH (zero VPS build RAM)
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          command_timeout: 15m
+          script: |
+            set -e
+            SUDO=""
+            if [ "$(id -u)" -ne 0 ]; then
+              SUDO="sudo"
+            fi
+            export GITHUB_DEPLOY_TOKEN="${{ secrets.GITHUB_TOKEN }}"
+            APP_DIR="${{ vars.VPS_APP_DIR || '/var/www/longson.vn' }}"
+            WEB_PORT="${{ vars.VPS_WEB_PORT || '3001' }}"
+            API_PORT="${{ vars.VPS_API_PORT || '8001' }}"
+            REPO_SLUG="${{ github.repository }}"
+            if [ ! -d "$APP_DIR/.git" ]; then
+              echo "ERROR: $APP_DIR is not initialized as a git repo. Clone https://github.com/${REPO_SLUG}.git into $APP_DIR first." >&2
+              exit 1
+            fi
+            $SUDO chown -R "$(id -u):$(id -g)" "$APP_DIR" 2>/dev/null || true
+            $SUDO chmod -R u+rwX "$APP_DIR/.git" 2>/dev/null || true
+            $SUDO find "$APP_DIR/.git" -name "*.lock" -delete 2>/dev/null || true
+            $SUDO rm -f "$HOME/.gitconfig.lock" /root/.gitconfig.lock /etc/gitconfig.lock 2>/dev/null || true
+            $SUDO git config --system --add safe.directory "$APP_DIR" 2>/dev/null || true
+            $SUDO git config --global --add safe.directory "$APP_DIR" 2>/dev/null || true
+            git config --global --add safe.directory "$APP_DIR" 2>/dev/null || true
+            cd "$APP_DIR"
+            if [ -n "$GITHUB_DEPLOY_TOKEN" ]; then
+              git remote set-url origin "https://x-access-token:${GITHUB_DEPLOY_TOKEN}@github.com/${REPO_SLUG}.git" 2>/dev/null || true
+            fi
+            git fetch origin main
+            git reset --hard origin/main
+            git remote set-url origin "https://github.com/${REPO_SLUG}.git" 2>/dev/null || true
+
+            # Atomically replace standalone Next.js runtime bundle and delete tarball
+            mkdir -p "$APP_DIR/frontend/.next"
+            rm -rf "$APP_DIR/frontend/.next/standalone_new"
+            mkdir -p "$APP_DIR/frontend/.next/standalone_new"
+            tar -xzf /tmp/longson-web-standalone.tar.gz -C "$APP_DIR/frontend/.next/standalone_new"
+            rm -f /tmp/longson-web-standalone.tar.gz
+            # Preserve existing image cache across deploys
+            if [ -d "$APP_DIR/frontend/.next/standalone/.next/cache" ]; then
+              cp -r "$APP_DIR/frontend/.next/standalone/.next/cache" "$APP_DIR/frontend/.next/standalone_new/standalone/.next/cache" 2>/dev/null || true
+            fi
+            rm -rf "$APP_DIR/frontend/.next/standalone"
+            mv "$APP_DIR/frontend/.next/standalone_new/standalone" "$APP_DIR/frontend/.next/standalone"
+            rm -rf "$APP_DIR/frontend/.next/standalone_new"
+
+            chmod +x deploy/deploy.sh
+            if [ "$(id -u)" -ne 0 ]; then
+              sudo -E env APP_DIR="$APP_DIR" WEB_PORT="$WEB_PORT" API_PORT="$API_PORT" SKIP_FRONTEND_BUILD=1 CLEAN_NODE_MODULES=1 bash deploy/deploy.sh
+            else
+              APP_DIR="$APP_DIR" WEB_PORT="$WEB_PORT" API_PORT="$API_PORT" SKIP_FRONTEND_BUILD=1 CLEAN_NODE_MODULES=1 bash deploy/deploy.sh
+            fi
+
+      - name: Verify API & Web health
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          script: |
+            WEB_PORT="${{ vars.VPS_WEB_PORT || '3001' }}"
+            API_PORT="${{ vars.VPS_API_PORT || '8001' }}"
+            SITE_URL="${{ vars.NEXT_PUBLIC_SITE_URL || 'https://longson.vn' }}"
+            for i in $(seq 1 30); do
+              if curl -sf "http://127.0.0.1:${API_PORT}/health" && curl -sf -o /dev/null "http://127.0.0.1:${WEB_PORT}/"; then
+                echo ""
+                echo "Deploy OK — ${SITE_URL} (Web :${WEB_PORT}, API :${API_PORT})"
+                exit 0
+              fi
+              sleep 2
+            done
+            echo "API (:${API_PORT}) or Web (:${WEB_PORT}) health check failed after deploy"
+            if [ "$(id -u)" -ne 0 ]; then
+              sudo systemctl status longson-api longson-web --no-pager -l || true
+              sudo journalctl -u longson-api -u longson-web -n 80 --no-pager || true
+            else
+              systemctl status longson-api longson-web --no-pager -l || true
+              journalctl -u longson-api -u longson-web -n 80 --no-pager || true
+            fi
+            exit 1
