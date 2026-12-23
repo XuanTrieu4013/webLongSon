@@ -93,5 +93,5 @@ psql -U postgres -d longson_db -f database/init.sql
 - **Mã số thuế:** 0108736557
 - **Địa chỉ:** 556 Trần Khát Chân, quận Hai Bà Trưng, thành phố Hà Nội
 - **Hotline:** 0966.27.68.68
-- **Email:** mr.nmc.bk@gmail.com
+- **Email:** information@longsonco.vn
 - **Giờ làm việc:** Thứ 2 – Thứ 6: 08:00 – 17:30 · Thứ 7: 08:00 – 12:00

@@ -7,8 +7,8 @@ export const COMPANY_INFO = {
   address: '556 Trần Khát Chân, quận Hai Bà Trưng, thành phố Hà Nội',
   phone: '0966.27.68.68',
   phoneHref: 'tel:0966276868',
-  email: 'mr.nmc.bk@gmail.com',
-  emailHref: 'mailto:mr.nmc.bk@gmail.com',
+  email: 'information@longsonco.vn',
+  emailHref: 'mailto:information@longsonco.vn',
   workingHours: 'Thứ 2 – Thứ 6: 08:00 – 17:30 · Thứ 7: 08:00 – 12:00',
 };
 
