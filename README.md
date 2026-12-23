@@ -15,7 +15,7 @@ webLongSon/
 ├── frontend/                     # NEXT.JS
 │   ├── public/
 │   │   ├── images/
-│   │   │   ├── logo/             # apple-touch-icon.png
+│   │   │   ├── logo/             # longson-logo.png, apple-touch-icon.png
 │   │   │   └── services/         # Hình ảnh 6 lĩnh vực cốt lõi
 │   │   └── favicon.ico
 │   ├── src/
@@ -23,7 +23,6 @@ webLongSon/
 │   │   │   ├── (website)/        # Các trang công khai tĩnh (force-static)
 │   │   │   ├── admin/            # Trang quản trị (đăng nhập + dashboard + services/projects/news/contacts)
 │   │   │   ├── api/              # Edge API routes (admin/auth, contact chống spam + rate limit)
-│   │   │   ├── icon.svg
 │   │   │   ├── layout.tsx        # Metadata, OpenGraph, JSON-LD Organization
 │   │   │   ├── globals.css
 │   │   │   ├── robots.ts

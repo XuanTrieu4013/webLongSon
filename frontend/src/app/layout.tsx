@@ -52,8 +52,8 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/images/logo/longson-logo.png', type: 'image/png', sizes: '120x120' },
+      { url: '/favicon.ico', sizes: 'any' },
     ],
     shortcut: '/favicon.ico',
     apple: '/images/logo/apple-touch-icon.png',
@@ -67,7 +67,7 @@ const organizationJsonLd = {
   alternateName: COMPANY_INFO.shortName,
   taxID: COMPANY_INFO.taxCode,
   url: siteUrl,
-  logo: `${siteUrl}/icon.svg`,
+  logo: `${siteUrl}/images/logo/longson-logo.png`,
   foundingDate: COMPANY_INFO.foundedYear,
   email: COMPANY_INFO.email,
   telephone: COMPANY_INFO.phone,
